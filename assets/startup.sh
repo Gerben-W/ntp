@@ -2,6 +2,7 @@
 
 DEFAULT_NTP="time.cloudflare.com"
 CHRONY_CONF_FILE="/etc/chrony/chrony.conf"
+ALLOW_ACCESS="allow all"
 
 # confirm correct permissions on chrony run directory
 if [ -d /run/chrony ]; then
@@ -72,7 +73,7 @@ done
     echo "noclientlog"
   fi
   echo
-  echo "allow all"
+  echo "${ALLOW_ACCESS}"
 } >> ${CHRONY_CONF_FILE}
 
 ## startup chronyd in the foreground
